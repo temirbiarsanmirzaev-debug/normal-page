@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Ничего необычного...</title>
+<style>
+    body {
+        margin: 0;
+        background: #ffffff;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        transition: background 5s linear;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 32px;
+        transition: 1s;
+    }
+
+    .dark {
+        background: #111;
+        color: #ccc;
+    }
+
+    .glitch {
+        animation: glitch 0.3s infinite;
+    }
+
+    @keyframes glitch {
+        0% { transform: translate(1px, 1px); }
+        25% { transform: translate(-1px, -2px); }
+        50% { transform: translate(-3px, 1px); }
+        75% { transform: translate(3px, 2px); }
+        100% { transform: translate(1px, -1px); }
+    }
+
+    .shake {
+        animation: shake 0.1s infinite;
+    }
+
+    @keyframes shake {
+        0% { transform: translate(1px, 1px); }
+        50% { transform: translate(-1px, -1px); }
+        100% { transform: translate(1px, -1px); }
+    }
+
+    .final {
+        font-size: 48px;
+        color: red;
+    }
+</style>
+</head>
+<body>
+
+<h1 id="text">Это просто обычная страница 🙂</h1>
+
+<script>
+const text = document.getElementById("text");
+
+let audio = new Audio("https://www.soundjay.com/ambience/horror-ambience-01.mp3");
+audio.loop = true;
+audio.volume = 0.05;
+
+setTimeout(() => {
+    document.body.classList.add("dark");
+    audio.play();
+}, 5000);
+
+setTimeout(() => {
+    text.innerText = "Ты всё ещё здесь?";
+    text.classList.add("glitch");
+    audio.volume = 0.1;
+}, 10000);
+
+setTimeout(() => {
+    text.innerText = "Что-то не так...";
+    audio.volume = 0.2;
+}, 15000);
+
+setTimeout(() => {
+    document.body.classList.add("shake");
+    text.innerText = "ОНО СМОТРИТ НА ТЕБЯ";
+    text.classList.remove("glitch");
+    text.classList.add("final");
+    audio.volume = 0.3;
+}, 22000);
+</script>
+
+</body>
+</html>
